@@ -22,7 +22,7 @@ Modelo semántico de Power BI que compara los archivos de una carpeta de SharePo
 Valores verificados el 2026-12-18: 231 / 230 / 1 / 99.6 %.
 
 ## Dónde está publicado
-- Espacio de trabajo de Power BI: `BSIProd` (tipo Premium por usuario, prueba de 60 días desde 2026-12-18).
+- Espacio de trabajo de Power BI: `BSIProd`, tipo Power BI Pro (antes PPU en prueba). Quien vea el informe necesita licencia Pro.
 - Modelo: `Movimiento Diario Unity`. Informe: `Reporte Movimiento Diario vs Unity`.
 
 ## Ruta local y remoto
@@ -30,7 +30,7 @@ Valores verificados el 2026-12-18: 231 / 230 / 1 / 99.6 %.
 - Remoto: https://github.com/guillermocxx/bsipowerbi.git
 
 ## Cómo restaurar
-1. Clonar el repo y abrir la carpeta `MovimientoDiarioUnity.SemanticModel` con Power BI Desktop (proyecto PBIP/TMDL), o publicarla con el MCP `powerbi-modeling` (`DeployToFabric`) en un espacio con capacidad PPU/Premium/Fabric.
+1. Clonar el repo. Crear el modelo en un espacio Pro con la API de Fabric (`POST /v1/workspaces/{id}/semanticModels`, formato TMDL con los archivos de `MovimientoDiarioUnity.SemanticModel`) o abrir la carpeta con Power BI Desktop. El punto de conexión XMLA y `DeployToFabric` solo funcionan en espacios PPU, Premium o Fabric.
 2. En el servicio, configurar las credenciales de la fuente SharePoint (OAuth2) en la configuración del conjunto de datos.
 3. Actualizar el modelo y programar la actualización.
 
@@ -38,5 +38,5 @@ Valores verificados el 2026-12-18: 231 / 230 / 1 / 99.6 %.
 Se publica con la API de Fabric (`updateDefinition`) a partir de `Reporte.Report`. La definición apunta al modelo por conexión (`definition.pbir`).
 
 ## Pendientes
-- Programar la actualización.
-- Tras 60 días sin licencia PPU, el espacio deja de funcionar.
+- Un espacio movido de PPU a Pro deja el modelo bloqueado hasta refrescarlo; aquí se resolvió recreando el modelo en el espacio Pro y reasociando el informe (`Rebind`).
+- Programar la actualización de datos.

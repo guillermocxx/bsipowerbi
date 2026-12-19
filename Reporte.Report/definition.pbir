@@ -3,7 +3,7 @@
   "version": "4.0",
   "datasetReference": {
     "byConnection": {
-      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/BSIProd;initial catalog=\"Movimiento Diario Unity\";integrated security=ClaimsToken;semanticmodelid=281b4b3b-0a4f-4b36-b622-a189149295b9"
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/BSIProd;initial catalog=\"Movimiento Diario Unity\";integrated security=ClaimsToken;semanticmodelid=3e116f99-6be6-4cf1-bee3-22eade35e8ac"
     }
   }
 }
