@@ -1,0 +1,52 @@
+table Archivos
+	lineageTag: b80524fe-5f5c-4031-ae50-575445fe5049
+
+	measure 'Total archivos' = COUNTROWS(Archivos)
+		formatString: #,0
+		lineageTag: 05fd1b47-60cb-459c-b1d4-b28dfe06d1b6
+
+	measure 'Con check Unity' = CALCULATE(COUNTROWS(Archivos), Archivos[EnviadoUnity] = TRUE())
+		formatString: #,0
+		lineageTag: 8e92145c-4581-4bbd-8f43-63e34673dc7a
+
+	measure 'Sin check Unity' = [Total archivos] - [Con check Unity]
+		formatString: #,0
+		lineageTag: c18ac313-e65a-4569-aa21-7b190ce15628
+
+	measure 'Cobertura Unity' = DIVIDE([Con check Unity], [Total archivos])
+		formatString: 0.0%
+		lineageTag: ec202eef-9a10-40ff-81be-9343f017f974
+
+	column Archivo
+		dataType: string
+		lineageTag: 66468094-03e7-485b-b327-19b372a01be8
+		sourceColumn: Archivo
+
+	column EnviadoUnity
+		dataType: boolean
+		lineageTag: dfa4d42d-c4b8-4eef-b7d9-089d7d679bf2
+		sourceColumn: EnviadoUnity
+
+	column Modificado
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:mm
+		lineageTag: 88cbead1-467f-4ba1-80b4-c2e4f407a5d0
+		sourceColumn: Modificado
+
+	partition Archivos = m
+		mode: import
+		source =
+				let
+				    Origen = SharePoint.Tables("https://glmsistemas.sharepoint.com/sites/tesoreria", [ApiVersion = 15]),
+				    Biblioteca = Origen{[Title = "XP"]}[Items],
+				    SoloArchivos = Table.SelectRows(Biblioteca, each [FileSystemObjectType] = 0),
+				    ConRuta = Table.AddColumn(SoloArchivos, "Ruta", each [File][ServerRelativeUrl], type text),
+				    SoloCarpeta = Table.SelectRows(ConRuta, each Text.StartsWith([Ruta], "/sites/tesoreria/XP/REPORTE DE MOVIMIENTO DIARIO/")),
+				    ConNombre = Table.AddColumn(SoloCarpeta, "Archivo", each [File][Name], type text),
+				    Columnas = Table.SelectColumns(ConNombre, {"Archivo", "ENVIADO_A_UNITY", "Modified"}, MissingField.UseNull),
+				    Renombradas = Table.RenameColumns(Columnas, {{"ENVIADO_A_UNITY", "EnviadoUnity"}, {"Modified", "Modificado"}}),
+				    SinNulos = Table.ReplaceValue(Renombradas, null, false, Replacer.ReplaceValue, {"EnviadoUnity"}),
+				    Tipos = Table.TransformColumnTypes(SinNulos, {{"Archivo", type text}, {"EnviadoUnity", type logical}, {"Modificado", type datetime}})
+				in
+				    Tipos
+
