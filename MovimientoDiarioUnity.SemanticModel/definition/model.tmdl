@@ -9,4 +9,5 @@ model 'Movimiento Diario Unity'
 annotation PBI_ProTooling = ["MCP-PBIModeling"]
 
 ref table Archivos
+ref table Comparativo
 

@@ -3,7 +3,8 @@
 Modelo semántico de Power BI que compara los archivos de una carpeta de SharePoint contra la columna `ENVIADO_A_UNITY`.
 
 ## Qué hay aquí
-- `MovimientoDiarioUnity.SemanticModel/definition/`: modelo en formato TMDL (tabla `Archivos` y medidas).
+- `MovimientoDiarioUnity.SemanticModel/definition/`: modelo en formato TMDL (tabla `Archivos`, tabla auxiliar `Comparativo` y medidas).
+- `Reporte.Report/`: informe en formato PBIR (tarjetas, comparativo, barras por fecha, top 15 cuentas y archivos sin check).
 
 ## Origen de datos
 - Sitio: `https://glmsistemas.sharepoint.com/sites/tesoreria`
@@ -33,7 +34,9 @@ Valores verificados el 2026-12-18: 231 / 230 / 1 / 99.6 %.
 2. En el servicio, configurar las credenciales de la fuente SharePoint (OAuth2) en la configuración del conjunto de datos.
 3. Actualizar el modelo y programar la actualización.
 
+## Informe
+Se publica con la API de Fabric (`updateDefinition`) a partir de `Reporte.Report`. La definición apunta al modelo por conexión (`definition.pbir`).
+
 ## Pendientes
-- Cambiar el informe automático por tarjetas de Total, Con check, Sin check y Cobertura.
 - Programar la actualización.
 - Tras 60 días sin licencia PPU, el espacio deja de funcionar.

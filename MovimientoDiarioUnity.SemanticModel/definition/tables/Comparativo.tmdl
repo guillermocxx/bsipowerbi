@@ -1,0 +1,20 @@
+table Comparativo
+	lineageTag: 151d847d-0a5d-4b46-977a-a6f1d6fc2808
+
+	measure 'Valor comparativo' = SWITCH(MAX(Comparativo[Orden]), 1, [Total archivos], 2, [Con check Unity])
+		formatString: #,0
+		lineageTag: afce7fe1-8000-4327-886c-0fb81b545c47
+
+	column Concepto
+		isNameInferred
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+	column Orden
+		isNameInferred
+		sourceColumn: [Orden]
+
+	partition Comparativo = calculated
+		mode: import
+		source = DATATABLE("Concepto", STRING, "Orden", INTEGER, {{"Archivos", 1}, {"Checks", 2}})
+
