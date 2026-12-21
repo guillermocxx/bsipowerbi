@@ -6,7 +6,8 @@ Modelo semántico de Power BI que compara los archivos de una carpeta de SharePo
 - `MovimientoDiarioUnity.SemanticModel/definition/`: modelo en formato TMDL (tabla `Archivos`, tabla auxiliar `Comparativo` y medidas).
 - `Reporte.Report/`: informe en formato PBIR (tarjetas, comparativo, barras por fecha, top 15 cuentas y archivos sin check).
 
-- `sharepoint/movimiento-unity/`: elemento web SPFx que replica el informe en una página de SharePoint, leyendo la biblioteca en vivo (sin licencia de Power BI).
+- `sharepoint/MovimientoDiarioUnity.aspx`: página única (HTML y JavaScript) publicada en `/sites/bsi/SiteAssets/Reportes`. Lee la biblioteca de tesorería en vivo con la API REST de SharePoint y los permisos de quien la abre.
+- `sharepoint/movimiento-unity/`: alternativa como elemento web SPFx (no desplegada): elemento web SPFx que replica el informe en una página de SharePoint, leyendo la biblioteca en vivo (sin licencia de Power BI).
 
 ## Origen de datos
 - Sitio: `https://glmsistemas.sharepoint.com/sites/tesoreria`
@@ -51,3 +52,11 @@ Proyecto en `sharepoint/movimiento-unity` (SPFx 1.24, Node 22 o superior).
 3. En la página del sitio, agregar el elemento web "Archivos vs. Enviado a Unity". Las propiedades (biblioteca, carpeta, columna de check, tamaño del ranking) se editan en su panel.
 
 Lee la biblioteca con la API REST de SharePoint y los permisos de quien abre la página; quien no tenga acceso a la carpeta no verá datos.
+
+## Página ASPX en SiteAssets
+Ubicación: https://glmsistemas.sharepoint.com/sites/bsi/SiteAssets/Reportes/MovimientoDiarioUnity.aspx
+
+- Requiere que el sitio permita scripts personalizados.
+- El origen se cambia en el objeto `CFG` al inicio del script (sitio, biblioteca, carpeta, columna, tamaño del ranking).
+- Quien la abra necesita acceso de lectura a la biblioteca XP del sitio tesoreria y a la carpeta Reportes del sitio bsi.
+- Para actualizarla, subir el archivo de nuevo a la misma carpeta y elegir Reemplazar.
