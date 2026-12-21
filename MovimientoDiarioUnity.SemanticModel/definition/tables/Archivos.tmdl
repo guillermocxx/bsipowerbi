@@ -1,0 +1,92 @@
+table Archivos
+	lineageTag: b80524fe-5f5c-4031-ae50-575445fe5049
+
+	measure 'Total archivos' = COUNTROWS(Archivos)
+		formatString: #,0
+		lineageTag: 05fd1b47-60cb-459c-b1d4-b28dfe06d1b6
+
+	measure 'Con check Unity' = CALCULATE(COUNTROWS(Archivos), Archivos[EnviadoUnity] = TRUE())
+		formatString: #,0
+		lineageTag: 8e92145c-4581-4bbd-8f43-63e34673dc7a
+
+	measure 'Sin check Unity' = [Total archivos] - [Con check Unity]
+		formatString: #,0
+		lineageTag: c18ac313-e65a-4569-aa21-7b190ce15628
+
+	measure 'Cobertura Unity' = DIVIDE([Con check Unity], [Total archivos])
+		formatString: 0.0%
+		lineageTag: ec202eef-9a10-40ff-81be-9343f017f974
+
+	measure 'Resumen texto' =
+			VAR t = [Total archivos]
+			VAR c = [Con check Unity]
+			VAR s = t - c
+			RETURN IF(t = 0, "Sin archivos en la carpeta.", IF(s = 0, "Los " & FORMAT(t, "#,0") & " archivos de la carpeta tienen check en Enviado a Unity.", "De " & FORMAT(t, "#,0") & " archivos en la carpeta, " & FORMAT(c, "#,0") & " tienen check en Enviado a Unity y " & FORMAT(s, "#,0") & " no."))
+		lineageTag: e71d9f03-e566-401b-a412-42e0883459b3
+
+	column Archivo
+		dataType: string
+		lineageTag: 66468094-03e7-485b-b327-19b372a01be8
+		sourceColumn: Archivo
+
+	column EnviadoUnity
+		dataType: boolean
+		lineageTag: dfa4d42d-c4b8-4eef-b7d9-089d7d679bf2
+		sourceColumn: EnviadoUnity
+
+	column Modificado
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:mm
+		lineageTag: 88cbead1-467f-4ba1-80b4-c2e4f407a5d0
+		sourceColumn: Modificado
+
+	column Tipo
+		dataType: string
+		lineageTag: a56ff6ad-c41b-4954-b1e1-df068f6939b2
+		sourceColumn: Tipo
+
+	column Cuenta
+		dataType: string
+		lineageTag: 484b6581-133c-40b0-a0ab-a18ee9e2efda
+		sourceColumn: Cuenta
+
+	column RFC
+		dataType: string
+		lineageTag: af3743ca-bce0-45f7-a598-c67da56d960a
+		sourceColumn: RFC
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6df0ffcb-b753-4660-934a-b7ddffc9d55d
+		sourceColumn: Fecha
+
+	column Estado
+		dataType: string
+		lineageTag: 5514818b-2d4b-4563-9130-75330f2c2288
+		sourceColumn: Estado
+
+	partition Archivos = m
+		mode: import
+		source =
+				let
+				    Origen = SharePoint.Tables("https://glmsistemas.sharepoint.com/sites/tesoreria", [ApiVersion = 15]),
+				    Biblioteca = Origen{[Title = "XP"]}[Items],
+				    SoloArchivos = Table.SelectRows(Biblioteca, each [FileSystemObjectType] = 0),
+				    ConRuta = Table.AddColumn(SoloArchivos, "Ruta", each [File][ServerRelativeUrl], type text),
+				    SoloCarpeta = Table.SelectRows(ConRuta, each Text.StartsWith([Ruta], "/sites/tesoreria/XP/REPORTE DE MOVIMIENTO DIARIO/")),
+				    ConNombre = Table.AddColumn(SoloCarpeta, "Archivo", each [File][Name], type text),
+				    Columnas = Table.SelectColumns(ConNombre, {"Archivo", "ENVIADO_A_UNITY", "Modified"}, MissingField.UseNull),
+				    Renombradas = Table.RenameColumns(Columnas, {{"ENVIADO_A_UNITY", "EnviadoUnity"}, {"Modified", "Modificado"}}),
+				    SinNulos = Table.ReplaceValue(Renombradas, null, false, Replacer.ReplaceValue, {"EnviadoUnity"}),
+				    Tipos = Table.TransformColumnTypes(SinNulos, {{"Archivo", type text}, {"EnviadoUnity", type logical}, {"Modificado", type datetime}}),
+				    ConTipo = Table.AddColumn(Tipos, "Tipo", each Text.Lower(Text.AfterDelimiter([Archivo], ".", {0, RelativePosition.FromEnd})), type text),
+				    Partes = Table.AddColumn(ConTipo, "Partes", each if Text.StartsWith([Archivo], "rp_") then Text.Split([Archivo], "_") else null),
+				    ConCuenta = Table.AddColumn(Partes, "Cuenta", each if [Partes] <> null then [Partes]{1} else null, type text),
+				    ConRFC = Table.AddColumn(ConCuenta, "RFC", each if [Partes] <> null then [Partes]{2} else null, type text),
+				    ConFecha = Table.AddColumn(ConRFC, "Fecha", each if [Partes] <> null then try Date.FromText([Partes]{3}, [Format = "yyyy-MM-dd", Culture = "en-US"]) otherwise null else null, type nullable date),
+				    ConEstado = Table.AddColumn(ConFecha, "Estado", each if [EnviadoUnity] then "Con check" else "Sin check", type text),
+				    Final = Table.RemoveColumns(ConEstado, {"Partes"})
+				in
+				    Final
+

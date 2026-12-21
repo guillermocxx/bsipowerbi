@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "movimiento-unity-client-side-solution",
+    "id": "19d797b3-9bd1-46c1-91c2-03eb4d394abd",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Archivos de una carpeta contra ENVIADO_A_UNITY"
+      },
+      "longDescription": {
+        "default": "Tablero en vivo que compara los archivos de una carpeta de SharePoint contra la columna ENVIADO_A_UNITY."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "movimiento-unity Feature",
+        "description": "The feature that activates elements of the movimiento-unity solution.",
+        "id": "2260a465-630f-408d-9714-cb1438440f23",
+        "version": "1.0.0.0"
+      }
+    ],
+    "skipFeatureDeployment": true
+  },
+  "paths": {
+    "zippedPackage": "solution/movimiento-unity.sppkg"
+  }
+}

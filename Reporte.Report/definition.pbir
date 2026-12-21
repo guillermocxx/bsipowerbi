@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/BSIProd;initial catalog=\"Movimiento Diario Unity\";integrated security=ClaimsToken;semanticmodelid=3e116f99-6be6-4cf1-bee3-22eade35e8ac"
+    }
+  }
+}
