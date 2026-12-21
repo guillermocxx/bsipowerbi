@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "movimiento-unity",
+    "environment": "spo",
+    "skipFeatureDeployment": false,
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "none",
+    "componentName": "MovimientoUnity",
+    "componentDescription": "Archivos vs. Enviado a Unity",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.24.0",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "movimiento-unity",
+    "libraryId": "19d797b3-9bd1-46c1-91c2-03eb4d394abd",
+    "packageManager": "npm",
+    "solutionShortDescription": "movimiento-unity description"
+  }
+}

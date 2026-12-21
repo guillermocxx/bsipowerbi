@@ -6,6 +6,8 @@ Modelo semántico de Power BI que compara los archivos de una carpeta de SharePo
 - `MovimientoDiarioUnity.SemanticModel/definition/`: modelo en formato TMDL (tabla `Archivos`, tabla auxiliar `Comparativo` y medidas).
 - `Reporte.Report/`: informe en formato PBIR (tarjetas, comparativo, barras por fecha, top 15 cuentas y archivos sin check).
 
+- `sharepoint/movimiento-unity/`: elemento web SPFx que replica el informe en una página de SharePoint, leyendo la biblioteca en vivo (sin licencia de Power BI).
+
 ## Origen de datos
 - Sitio: `https://glmsistemas.sharepoint.com/sites/tesoreria`
 - Biblioteca `XP`, carpeta `REPORTE DE MOVIMIENTO DIARIO`.
@@ -40,3 +42,12 @@ Se publica con la API de Fabric (`updateDefinition`) a partir de `Reporte.Report
 ## Pendientes
 - Un espacio movido de PPU a Pro deja el modelo bloqueado hasta refrescarlo; aquí se resolvió recreando el modelo en el espacio Pro y reasociando el informe (`Rebind`).
 - Programar la actualización de datos.
+
+## Página de SharePoint (SPFx)
+Proyecto en `sharepoint/movimiento-unity` (SPFx 1.24, Node 22 o superior).
+
+1. `npm install` y `npm run build`. Genera `sharepoint/solution/movimiento-unity.sppkg`.
+2. Un administrador sube el .sppkg al catálogo de aplicaciones del tenant y lo implementa.
+3. En la página del sitio, agregar el elemento web "Archivos vs. Enviado a Unity". Las propiedades (biblioteca, carpeta, columna de check, tamaño del ranking) se editan en su panel.
+
+Lee la biblioteca con la API REST de SharePoint y los permisos de quien abre la página; quien no tenga acceso a la carpeta no verá datos.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "93125bad-e104-49ca-82ba-71d2d7bd2121",
+  "alias": "MovimientoUnityWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "Archivos vs. Enviado a Unity" },
+    "description": { "default": "Compara los archivos de una carpeta contra la columna ENVIADO_A_UNITY" },
+    "officeFabricIconFontName": "BarChartVertical",
+    "properties": {
+      "sitioUrl": "",
+      "biblioteca": "XP",
+      "carpeta": "REPORTE DE MOVIMIENTO DIARIO",
+      "campoCheck": "ENVIADO_A_UNITY",
+      "topCuentas": 15
+    }
+  }]
+}
